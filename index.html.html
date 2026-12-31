@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Mời Kỷ Yếu - Nguyễn Đức Giang (12A5)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Be Vietnam Pro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        skysoft: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                        },
+                        ocean: {
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        gold: {
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #f0f9ff 100%);
+            color: #0c4a6e;
+            min-height: 100vh;
+        }
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .vinyl-spinning {
+            animation: spin-slow 6s linear infinite;
+        }
+        .vinyl-paused {
+            animation: spin-slow 6s linear infinite;
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+<body class="text-ocean-900 font-sans antialiased selection:bg-skysoft-200">
+
+    <!-- Khung thiệp mời dài căn giữa (không có khung ảnh) -->
+    <main class="max-w-2xl mx-auto bg-skysoft-50/95 backdrop-blur-sm shadow-2xl border-x border-skysoft-200 min-h-screen relative overflow-hidden">
+
+        <!-- 1. PHẦN MỞ ĐẦU (HERO) -->
+        <section class="relative px-6 pt-16 pb-14 text-center bg-gradient-to-b from-skysoft-100 via-skysoft-50 to-white border-b border-skysoft-200">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-ocean-700/10 border border-ocean-700/25 text-ocean-700 text-xs font-semibold tracking-widest uppercase mb-6">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold-600"></i>
+                Thiệp Mời Chụp Ảnh Kỷ Yếu
+            </div>
+
+            <p class="font-serif italic text-lg sm:text-xl text-ocean-800/80 mb-3">
+                Trân trọng kính mời bạn đến chung vui cùng
+            </p>
+            <h1 class="font-serif font-bold text-4xl sm:text-5xl text-ocean-900 tracking-wide mb-3">
+                Nguyễn Đức Giang
+            </h1>
+            <p class="text-sm sm:text-base font-semibold tracking-[0.2em] uppercase text-ocean-700 mb-8">
+                Lớp 12A5
+            </p>
+
+            <!-- Thông tin nhanh -->
+            <div class="flex flex-wrap items-center justify-center gap-4 text-sm text-ocean-900 bg-white border border-skysoft-200 rounded-2xl p-4 shadow-sm max-w-md mx-auto">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="calendar" class="w-4 h-4 text-ocean-700"></i>
+                    <span class="font-semibold">24/01/2027</span>
+                </div>
+                <span class="text-skysoft-300">|</span>
+                <div class="flex items-center gap-2">
+                    <i data-lucide="clock" class="w-4 h-4 text-ocean-700"></i>
+                    <span class="font-semibold">9h30 - 12h00</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ĐẾM NGƯỢC THỜI GIAN THỰC -->
+        <section class="px-6 py-10 bg-gradient-to-r from-ocean-900 via-ocean-800 to-ocean-700 text-white text-center shadow-inner">
+            <p class="text-xs uppercase tracking-[0.25em] text-skysoft-200 mb-5 font-medium">
+                Đếm ngược đến ngày chụp
+            </p>
+            <div class="grid grid-cols-4 gap-3 max-w-md mx-auto" id="countdown">
+                <div class="bg-white/10 backdrop-blur-sm border border-skysoft-200/30 rounded-2xl p-3">
+                    <div id="cd-days" class="font-serif text-3xl sm:text-4xl font-bold text-gold-400">--</div>
+                    <div class="text-[11px] uppercase tracking-wider text-skysoft-100 mt-1">Ngày</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm border border-skysoft-200/30 rounded-2xl p-3">
+                    <div id="cd-hours" class="font-serif text-3xl sm:text-4xl font-bold text-gold-400">--</div>
+                    <div class="text-[11px] uppercase tracking-wider text-skysoft-100 mt-1">Giờ</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm border border-skysoft-200/30 rounded-2xl p-3">
+                    <div id="cd-minutes" class="font-serif text-3xl sm:text-4xl font-bold text-gold-400">--</div>
+                    <div class="text-[11px] uppercase tracking-wider text-skysoft-100 mt-1">Phút</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm border border-skysoft-200/30 rounded-2xl p-3">
+                    <div id="cd-seconds" class="font-serif text-3xl sm:text-4xl font-bold text-gold-400">--</div>
+                    <div class="text-[11px] uppercase tracking-wider text-skysoft-100 mt-1">Giây</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. THỜI GIAN & ĐỊA ĐIỂM -->
+        <section class="px-6 py-14 bg-gradient-to-b from-skysoft-100/70 to-skysoft-50 border-b border-skysoft-200 text-center">
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ocean-900 mb-8">Thời Gian & Địa Điểm</h2>
+
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-skysoft-200 max-w-lg mx-auto space-y-6">
+                <div class="flex flex-col items-center gap-2">
+                    <div class="w-12 h-12 rounded-full bg-skysoft-100 text-ocean-700 flex items-center justify-center">
+                        <i data-lucide="calendar-heart" class="w-5 h-5"></i>
+                    </div>
+                    <p class="text-xs uppercase tracking-widest text-ocean-700/70 font-medium">Ngày tổ chức</p>
+                    <p class="font-serif text-2xl font-bold text-ocean-900">Chủ Nhật, 24/01/2027</p>
+                    <p class="text-sm font-semibold text-ocean-700">Thời gian: 9h30 - 12h00</p>
+                </div>
+
+                <hr class="border-skysoft-100">
+
+                <div class="flex flex-col items-center gap-2">
+                    <div class="w-12 h-12 rounded-full bg-skysoft-100 text-ocean-700 flex items-center justify-center">
+                        <i data-lucide="map-pin" class="w-5 h-5"></i>
+                    </div>
+                    <p class="text-xs uppercase tracking-widest text-ocean-700/70 font-medium">Địa điểm</p>
+                    <p class="font-semibold text-base sm:text-lg text-ocean-900">TT GDNN-GDTX số 6 Hà Nội</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=TT+GDNN-GDTX+s%E1%BB%91+6+H%C3%A0+N%E1%BB%99i" target="_blank" rel="noopener noreferrer"
+                       class="mt-2 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-ocean-700 text-white text-sm font-medium hover:bg-ocean-800 transition shadow-md">
+                        <i data-lucide="navigation" class="w-4 h-4"></i>
+                        Mở Google Maps
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. LỜI NHẮN & NÚT TƯƠNG TÁC -->
+        <section class="px-6 py-16 text-center bg-white pb-28">
+            <i data-lucide="quote" class="w-8 h-8 text-skysoft-300 mx-auto mb-4"></i>
+            <p class="font-serif italic text-xl sm:text-2xl text-ocean-900 max-w-lg mx-auto leading-relaxed mb-6">
+                Sự hiện diện của bạn chính là niềm vui lớn nhất giúp buổi chụp ảnh kỷ yếu tuổi 18 của mình thêm trọn vẹn và ý nghĩa. Rất mong được gặp bạn!
+            </p>
+            <p class="font-semibold text-ocean-700 mb-8">— Nguyễn Đức Giang • Lớp 12A5 —</p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button onclick="openRsvpModal()" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-ocean-700 hover:bg-ocean-800 text-white font-semibold shadow-md transition flex items-center justify-center gap-2">
+                    <i data-lucide="check-circle" class="w-4 h-4"></i>
+                    Xác nhận tham dự (RSVP)
+                </button>
+                <button onclick="copyInviteLink()" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-skysoft-50 hover:bg-skysoft-100 text-ocean-900 font-semibold border border-skysoft-200 shadow-sm transition flex items-center justify-center gap-2">
+                    <i data-lucide="link" class="w-4 h-4"></i>
+                    Sao chép link thiệp
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL XÁC NHẬN THAM DỰ (RSVP) -->
+    <div id="rsvp-modal" class="fixed inset-0 bg-ocean-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-skysoft-50 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-skysoft-200 relative">
+            <button onclick="closeRsvpModal()" class="absolute top-4 right-4 text-ocean-800/60 hover:text-ocean-900 p-1">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <h3 class="font-serif text-2xl font-bold text-ocean-900 mb-1">Xác nhận tham dự</h3>
+            <p class="text-sm text-ocean-800/70 mb-5">Cho Đức Giang biết bạn có thể đến chung vui không nhé!</p>
+            <form onsubmit="submitRsvp(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-ocean-800/70 mb-1">Tên của bạn</label>
+                    <input type="text" id="rsvp-name" required placeholder="Nhập họ và tên..." class="w-full px-4 py-2.5 rounded-xl border border-skysoft-200 bg-white focus:outline-none focus:ring-2 focus:ring-ocean-700 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-ocean-800/70 mb-1">Trạng thái tham dự</label>
+                    <select id="rsvp-status" class="w-full px-4 py-2.5 rounded-xl border border-skysoft-200 bg-white focus:outline-none focus:ring-2 focus:ring-ocean-700 text-sm">
+                        <option value="attending">Chắc chắn sẽ đến tham dự</option>
+                        <option value="maybe">Có thể đến (sẽ báo lại)</option>
+                        <option value="declined">Tiếc quá, mình không đến được</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-ocean-800/70 mb-1">Lời chúc</label>
+                    <textarea id="rsvp-message" rows="3" placeholder="Gửi lời chúc đến Giang và lớp 12A5..." class="w-full px-4 py-2.5 rounded-xl border border-skysoft-200 bg-white focus:outline-none focus:ring-2 focus:ring-ocean-700 text-sm"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-ocean-700 hover:bg-ocean-800 text-white font-semibold text-sm transition shadow">
+                    Gửi xác nhận
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- TRÌNH PHÁT NHẠC NỔI HÌNH ĐĨA THAN (WEB AUDIO API PIANO/MUSIC-BOX + HỖ TRỢ MP3 CỤC BỘ) -->
+    <div id="music-widget" class="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2">
+        <!-- Bảng điều khiển nhạc thu gọn -->
+        <div id="music-panel" class="w-64 bg-white/95 backdrop-blur-md border border-skysoft-200 rounded-2xl shadow-xl p-3.5 transition-all duration-300 opacity-0 translate-y-2 pointer-events-none">
+            <div class="flex items-start justify-between gap-2 mb-3">
+                <div class="min-w-0">
+                    <p class="text-[10px] uppercase tracking-widest text-ocean-700 font-semibold">Đang phát nhạc</p>
+                    <p id="track-title" class="text-xs font-semibold text-ocean-900 truncate mt-0.5">Giai Điệu Kỷ Yếu (Thanh Xuân)</p>
+                    <p id="track-status" class="text-[10px] text-ocean-800/60 mt-0.5">Sẵn sàng tự động phát</p>
+                </div>
+                <button onclick="togglePanelVisibility()" class="text-ocean-800/50 hover:text-ocean-900 p-0.5" title="Ẩn bảng điều khiển">
+                    <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button onclick="triggerMusicUpload()" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-ocean-700 hover:bg-ocean-800 text-white text-xs font-semibold transition shadow-sm">
+                    <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                    Đổi nhạc (.mp3)
+                </button>
+                <button id="panel-play-btn" onclick="togglePlayPause()" class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-skysoft-100 hover:bg-skysoft-200 text-ocean-900 transition shrink-0" title="Phát / Tạm dừng">
+                    <i data-lucide="play" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <input type="file" id="music-file-input" accept="audio/mpeg,audio/mp3,audio/*" class="hidden" onchange="handleMusicUpload(event)">
+        </div>
+
+        <!-- Nút đĩa than xoay tròn -->
+        <button onclick="handleVinylClick()" class="group relative w-14 h-14 rounded-full bg-ocean-900 border-2 border-skysoft-200 shadow-xl flex items-center justify-center text-skysoft-100 focus:outline-none hover:scale-105 transition-transform" title="Giai Điệu Kỷ Yếu (Thanh Xuân)">
+            <div id="vinyl-disc" class="vinyl-paused w-10 h-10 rounded-full border border-dashed border-skysoft-200/80 flex items-center justify-center">
+                <i data-lucide="music" class="w-5 h-5 text-gold-400"></i>
+            </div>
+        </button>
+    </div>
+
+    <!-- Thẻ HTML5 audio cho file MP3 cục bộ (nếu người dùng tự tải) -->
+    <audio id="local-audio" loop class="hidden"></audio>
+
+    <!-- TOAST THÔNG BÁO -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-ocean-900 text-white text-sm px-5 py-2.5 rounded-full shadow-lg transition-all duration-300 opacity-0 pointer-events-none">
+        Thông báo
+    </div>
+
+    <script>
+        // Khởi tạo biểu tượng Lucide
+        lucide.createIcons();
+
+        // 1. Toast thông báo
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 2600);
+        }
+
+        // 2. Đếm ngược đến 09:30:00 ngày 24/01/2027 (GMT+7)
+        const targetDate = new Date('2027-01-24T09:30:00+07:00').getTime();
+        function updateCountdown() {
+            const now = Date.now();
+            const diff = targetDate - now;
+            if (diff <= 0) {
+                document.getElementById('cd-days').innerText = '00';
+                document.getElementById('cd-hours').innerText = '00';
+                document.getElementById('cd-minutes').innerText = '00';
+                document.getElementById('cd-seconds').innerText = '00';
+                return;
+            }
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+            document.getElementById('cd-days').innerText = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').innerText = String(hours).padStart(2, '0');
+            document.getElementById('cd-minutes').innerText = String(minutes).padStart(2, '0');
+            document.getElementById('cd-seconds').innerText = String(seconds).padStart(2, '0');
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // 3. Modal RSVP
+        function openRsvpModal() {
+            const modal = document.getElementById('rsvp-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closeRsvpModal() {
+            const modal = document.getElementById('rsvp-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        function submitRsvp(event) {
+            event.preventDefault();
+            const name = document.getElementById('rsvp-name').value.trim();
+            closeRsvpModal();
+            showToast(`Cảm ơn ${name || 'bạn'} đã gửi xác nhận tham dự!`);
+            event.target.reset();
+        }
+
+        // 4. Sao chép link thiệp
+        function copyInviteLink() {
+            const dummy = document.createElement('input');
+            dummy.value = window.location.href;
+            document.body.appendChild(dummy);
+            dummy.select();
+            try {
+                document.execCommand('copy');
+                showToast('Đã sao chép đường dẫn thiệp mời!');
+            } catch (err) {
+                showToast('Không thể sao chép tự động');
+            }
+            document.body.removeChild(dummy);
+        }
+
+        // 5. Trình phát nhạc kỷ yếu (Web Audio API Piano/Music-box + hỗ trợ MP3 cục bộ)
+        const localAudio = document.getElementById('local-audio');
+        const vinylDisc = document.getElementById('vinyl-disc');
+        const musicPanel = document.getElementById('music-panel');
+        const trackTitle = document.getElementById('track-title');
+        const trackStatus = document.getElementById('track-status');
+        const panelPlayBtn = document.getElementById('panel-play-btn');
+
+        let isPlaying = false;
+        let isPanelOpen = false;
+        let useCustomAudio = false;
+        let audioCtx = null;
+        let melodyTimer = null;
+        let stepIndex = 0;
+
+        // Vòng hợp âm & giai điệu Thanh Xuân nhẹ nhàng (C - G - Am - Em - F - C - F - G)
+        const melodySequence = [
+            { n: 523.25, b: [261.63, 329.63, 392.00], d: 0.7 }, // C5
+            { n: 587.33, b: [], d: 0.35 },
+            { n: 659.25, b: [], d: 0.7 },
+            { n: 587.33, b: [196.00, 246.94, 392.00], d: 0.7 }, // G
+            { n: 523.25, b: [], d: 0.35 },
+            { n: 493.88, b: [], d: 0.7 },
+            { n: 440.00, b: [220.00, 261.63, 329.63], d: 0.7 }, // Am
+            { n: 523.25, b: [], d: 0.35 },
+            { n: 659.25, b: [], d: 0.7 },
+            { n: 392.00, b: [164.81, 246.94, 329.63], d: 1.05 }, // Em
+            { n: 349.23, b: [174.61, 220.00, 261.63], d: 0.7 }, // F
+            { n: 440.00, b: [], d: 0.35 },
+            { n: 523.25, b: [], d: 0.7 },
+            { n: 493.88, b: [196.00, 246.94, 293.66], d: 0.7 }, // G
+            { n: 440.00, b: [], d: 0.35 },
+            { n: 392.00, b: [], d: 0.7 },
+            { n: 523.25, b: [261.63, 329.63, 392.00], d: 1.4 }  // C
+        ];
+
+        function initAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    audioCtx = new AudioContextClass();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playNote(freq, duration, volume = 0.08, type = 'triangle') {
+            if (!audioCtx || audioCtx.state !== 'running') return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+            gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(volume, audioCtx.currentTime + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + duration);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration + 0.05);
+        }
+
+        function scheduleNextNote() {
+            if (!isPlaying || useCustomAudio) return;
+            const step = melodySequence[stepIndex % melodySequence.length];
+            stepIndex++;
+
+            playNote(step.n, step.d * 1.45, 0.085, 'sine');
+            playNote(step.n * 2, step.d * 1.1, 0.02, 'triangle');
+
+            if (step.b && step.b.length > 0) {
+                step.b.forEach((bassFreq, i) => {
+                    setTimeout(() => {
+                        if (isPlaying && !useCustomAudio) {
+                            playNote(bassFreq, step.d * 2.2, 0.032, 'sine');
+                        }
+                    }, i * 55);
+                });
+            }
+
+            melodyTimer = setTimeout(scheduleNextNote, step.d * 680);
+        }
+
+        function startBuiltInMelody() {
+            initAudioContext();
+            if (!audioCtx) return false;
+            isPlaying = true;
+            clearTimeout(melodyTimer);
+            scheduleNextNote();
+            updateAudioUI();
+            return true;
+        }
+
+        function stopBuiltInMelody() {
+            isPlaying = false;
+            clearTimeout(melodyTimer);
+            updateAudioUI();
+        }
+
+        function setPanelOpen(open) {
+            isPanelOpen = open;
+            if (open) {
+                musicPanel.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+                musicPanel.classList.add('opacity-100', 'translate-y-0');
+            } else {
+                musicPanel.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+                musicPanel.classList.remove('opacity-100', 'translate-y-0');
+            }
+        }
+
+        function togglePanelVisibility() {
+            setPanelOpen(!isPanelOpen);
+        }
+
+        function updateAudioUI() {
+            if (isPlaying) {
+                vinylDisc.classList.remove('vinyl-paused');
+                vinylDisc.classList.add('vinyl-spinning');
+                trackStatus.innerText = useCustomAudio ? 'Đang phát file của bạn' : 'Đang phát tự động';
+                panelPlayBtn.innerHTML = '<i data-lucide="pause" class="w-4 h-4"></i>';
+            } else {
+                vinylDisc.classList.remove('vinyl-spinning');
+                vinylDisc.classList.add('vinyl-paused');
+                trackStatus.innerText = 'Đang tạm dừng';
+                panelPlayBtn.innerHTML = '<i data-lucide="play" class="w-4 h-4"></i>';
+            }
+            lucide.createIcons();
+        }
+
+        function handleVinylClick() {
+            if (!isPanelOpen) {
+                setPanelOpen(true);
+            }
+            togglePlayPause();
+        }
+
+        function togglePlayPause() {
+            if (useCustomAudio) {
+                if (isPlaying) {
+                    localAudio.pause();
+                    isPlaying = false;
+                } else {
+                    localAudio.play().catch(() => showToast('Chạm lại để phát nhạc.'));
+                    isPlaying = true;
+                }
+                updateAudioUI();
+            } else {
+                if (isPlaying) {
+                    stopBuiltInMelody();
+                } else {
+                    startBuiltInMelody();
+                }
+            }
+        }
+
+        function triggerMusicUpload() {
+            const input = document.getElementById('music-file-input');
+            if (input) input.click();
+        }
+
+        function handleMusicUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            stopBuiltInMelody();
+            useCustomAudio = true;
+            localAudio.src = URL.createObjectURL(file);
+            trackTitle.innerText = file.name.replace(/\.[^/.]+$/, '');
+            localAudio.play().then(() => {
+                isPlaying = true;
+                updateAudioUI();
+                showToast('Đang phát file nhạc của bạn!');
+            }).catch(() => {
+                isPlaying = false;
+                updateAudioUI();
+                showToast('Đã tải nhạc! Bấm Phát để nghe.');
+            });
+        }
+
+        // Xử lý tự động phát khi mở trang hoặc ở lần tương tác đầu tiên
+        let autoplayUnlocked = false;
+        function tryAutoplay() {
+            if (autoplayUnlocked || useCustomAudio) return;
+            initAudioContext();
+            if (audioCtx && audioCtx.state === 'running') {
+                autoplayUnlocked = true;
+                startBuiltInMelody();
+                removeUnlockListeners();
+            }
+        }
+
+        function unlockOnFirstGesture() {
+            if (autoplayUnlocked) return;
+            initAudioContext();
+            if (audioCtx && audioCtx.state === 'running') {
+                autoplayUnlocked = true;
+                startBuiltInMelody();
+                removeUnlockListeners();
+            }
+        }
+
+        function removeUnlockListeners() {
+            ['click', 'touchstart', 'scroll', 'keydown'].forEach(evt => {
+                window.removeEventListener(evt, unlockOnFirstGesture, { passive: true });
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            tryAutoplay();
+            ['click', 'touchstart', 'scroll', 'keydown'].forEach(evt => {
+                window.addEventListener(evt, unlockOnFirstGesture, { passive: true });
+            });
+        });
+    </script>
+</body>
+</html>
